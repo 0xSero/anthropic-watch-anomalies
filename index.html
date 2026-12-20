@@ -1,0 +1,433 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Anthropic-watch — The Strange &amp; Suspicious File</title>
+<meta name="description" content="A sourced public-record index of the most unusual and consequential Anthropic findings: governance lock, $900B commitments, political money, court sanctions, police disclosures, surveillance and secrecy.">
+<style>
+:root{
+  --bg:#0d0c0a;--panel:#171511;--panel2:#1d1a15;--ink:#eee8dc;--muted:#a29a8a;--line:#332d24;--line2:#4a4032;
+  --hot:#ff6b35;--amber:#ffb347;--red:#ff4d4d;--green:#82d173;--blue:#75b9ff;--violet:#c4a2ff;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:ui-serif,Georgia,"Times New Roman",serif;line-height:1.55;-webkit-font-smoothing:antialiased}
+a{color:var(--amber);text-decoration-thickness:1px;text-underline-offset:3px}
+a:hover{color:#ffd89a}
+.wrap{max-width:1180px;margin:0 auto;padding:0 22px}
+.mono{font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace}
+.top{border-bottom:1px solid var(--line);background:#0b0a08f2;position:sticky;top:0;z-index:10;backdrop-filter:blur(10px)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:54px}
+.brand{font-family:ui-monospace,Menlo,monospace;letter-spacing:.12em;font-size:12px;color:var(--amber);text-transform:uppercase}
+.nav{display:flex;gap:15px;font-family:ui-monospace,Menlo,monospace;font-size:11px;flex-wrap:wrap}
+.nav a{color:var(--muted);text-decoration:none}
+.nav a:hover{color:var(--ink)}
+.hero{padding:72px 0 38px;border-bottom:1px solid var(--line);position:relative;overflow:hidden}
+.hero:before{content:"";position:absolute;right:-160px;top:-170px;width:520px;height:520px;border-radius:50%;background:radial-gradient(circle,#ff6b3526 0%,transparent 67%);pointer-events:none}
+.kicker{font-family:ui-monospace,Menlo,monospace;font-size:11px;letter-spacing:.16em;color:var(--hot);text-transform:uppercase;margin-bottom:18px}
+h1{font-size:clamp(42px,7vw,82px);line-height:.94;letter-spacing:-.035em;margin:0;font-weight:650;max-width:920px}
+h1 em{font-style:italic;color:var(--amber);font-weight:400}
+.deck{margin-top:24px;max-width:800px;color:#c8c0b1;font-size:19px}
+.stamps{display:flex;gap:9px;flex-wrap:wrap;margin-top:27px}
+.stamp{border:1px solid var(--line2);padding:5px 9px;border-radius:2px;font-family:ui-monospace,Menlo,monospace;font-size:10px;letter-spacing:.08em;color:var(--muted)}
+.stamp b{color:var(--ink)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-top:35px}
+.stat{padding:20px 0;border-right:1px solid var(--line)}
+.stat:last-child{border-right:0}
+.stat .n{font-size:28px;line-height:1;letter-spacing:-.03em}
+.stat .l{font-family:ui-monospace,Menlo,monospace;color:var(--muted);font-size:10px;margin-top:8px;text-transform:uppercase;letter-spacing:.08em}
+.note{margin-top:27px;padding:18px 20px;border-left:2px solid var(--hot);background:#16130f;color:#c6beb0;font-size:14px;max-width:880px}
+.note strong{color:var(--ink)}
+.toolbar{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:26px 0 10px}
+.search{background:var(--panel);border:1px solid var(--line2);color:var(--ink);padding:11px 13px;font-family:ui-monospace,Menlo,monospace;font-size:12px;width:min(340px,100%);outline:none}
+.search:focus{border-color:var(--amber)}
+.filters{display:flex;gap:6px;flex-wrap:wrap}
+.btn{cursor:pointer;background:transparent;border:1px solid var(--line2);color:var(--muted);padding:7px 9px;font-family:ui-monospace,Menlo,monospace;font-size:10px;border-radius:2px}
+.btn:hover,.btn.on{border-color:var(--amber);color:var(--ink);background:#242016}
+.card{border:1px solid var(--line);background:var(--panel);margin-top:16px;position:relative}
+.card:before{content:"";position:absolute;left:0;top:0;bottom:0;width:2px;background:var(--hot)}
+.card-top{display:flex;gap:16px;padding:21px 24px 0}
+.num{font-family:ui-monospace,Menlo,monospace;font-size:11px;color:var(--muted);padding-top:6px;min-width:25px}
+.card-main{flex:1;min-width:0}
+.badges{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:8px}
+.b{font-family:ui-monospace,Menlo,monospace;font-size:9px;letter-spacing:.07em;padding:3px 6px;border-radius:2px;border:1px solid var(--line2);color:var(--muted);text-transform:uppercase}
+.b.hot{border-color:#ff6b3566;color:#ff9168;background:#ff6b3512}
+.b.strange{border-color:#c4a2ff55;color:#d3bbff;background:#c4a2ff10}
+.b.money{border-color:#82d17355;color:#a4e397;background:#82d1730d}
+.b.court{border-color:#75b9ff55;color:#a3d1ff;background:#75b9ff0d}
+h2{margin:0;font-size:25px;line-height:1.15;letter-spacing:-.015em;font-weight:580}
+.card p{margin:11px 0 0;color:#c9c1b3;font-size:15px}
+.card p strong{color:var(--ink)}
+.card-body{padding-bottom:21px}
+.evidence{margin-top:14px;border-top:1px dashed var(--line2);padding-top:11px;font-family:ui-monospace,Menlo,monospace;font-size:10px;color:var(--muted);display:flex;gap:14px;flex-wrap:wrap}
+.evidence a{color:#d9b77d}
+.caveat{margin-top:11px;color:#a7a093;font-size:13px;border-left:1px solid var(--line2);padding-left:11px}
+.section{padding:32px 0}
+.section h3{font-family:ui-monospace,Menlo,monospace;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--hot);margin:0 0 6px}
+.section .lead{color:var(--muted);font-size:14px;margin:0}
+.nots{margin-top:42px;padding:26px;background:#14120f;border:1px solid var(--line)}
+.nots h3{margin-top:0}
+.nots li{margin:9px 0;color:#c8c0b1;font-size:14px}
+.foot{padding:38px 0 60px;color:var(--muted);font-family:ui-monospace,Menlo,monospace;font-size:10px;line-height:1.7}
+.hide{display:none}
+@media(max-width:700px){.stats{grid-template-columns:repeat(2,1fr)}.stat:nth-child(2){border-right:0}.stat:nth-child(-n+2){border-bottom:1px solid var(--line)}.card-top{padding:18px 16px 0}.hero{padding-top:48px}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap"><div class="brand">Anthropic-watch / anomaly brief</div><nav class="nav"><a href="#file">The file</a><a href="#notestablished">Not established</a><a href="https://github.com/0xSero/Anthropic-watch">Repository</a></nav></div></header>
+
+<section class="hero"><div class="wrap">
+<div class="kicker">Public-source evidence dossier · Cutoff 20 Dec 2026</div>
+<h1>The Strange &amp;<br><em>Suspicious</em> File.</h1>
+<p class="deck">Twenty-four outliers from Anthropic-watch’s 2,894-row public record: private power without votes, circular billion-dollar commitments, money that can’t be traced through the committees it funds, police identifying users in doubtful threat cases, sanctioned lawyers, withheld evidence and a safety threshold crossed behind closed doors.</p>
+<div class="stamps"><span class="stamp"><b>2,894</b> evidence rows</span><span class="stamp"><b>127</b> dossier files</span><span class="stamp"><b>24</b> topics</span><span class="stamp"><b>NO ADJUDICATION</b> of wrongdoing</span></div>
+<div class="stats">
+<div class="stat"><div class="n">$900.9B</div><div class="l">purchase &amp; lease commitments</div></div>
+<div class="stat"><div class="n">$30.81M</div><div class="l">traced from Public First Action</div></div>
+<div class="stat"><div class="n">50.1%</div><div class="l">general votes held by founders LLC</div></div>
+<div class="stat"><div class="n">85 / 96</div><div class="l">paired lobbying reports sharing staff</div></div>
+</div>
+<div class="note"><strong>How to read this.</strong> Each card separates what a primary record shows from what remains alleged, disputed or unknowable. A filing proves what was filed, not what happened privately. Several findings below are unusual rather than illegal. This page is an editorial selection of anomalies from a larger ledger, not a finding of liability.</div>
+</div></section>
+
+<main class="wrap">
+<div class="toolbar">
+<input class="search mono" id="search" type="search" placeholder="Search findings, names, figures…" aria-label="Search findings">
+<div class="filters">
+<button class="btn on" data-f="all">All</button><button class="btn" data-f="power">Power</button><button class="btn" data-f="money">Money</button><button class="btn" data-f="court">Courts</button><button class="btn" data-f="state">State</button><button class="btn" data-f="strange">Strange</button>
+</div>
+</div>
+<div class="section"><h3>Selected anomalies</h3><p class="lead">Ranked by potential consequence and evidentiary weight.</p></div>
+<div id="cards">
+
+<article class="card" data-t="power money strange">
+<div class="card-top"><div class="num">01</div><div class="card-main">
+<div class="badges"><span class="b hot">Power</span><span class="b strange">Unusual structure</span></div>
+<h2>A founder lock inside a public company — with a company-funded trust electing the board majority.</h2>
+<div class="card-body">
+<p><strong>VERIFIED:</strong> Anthropic Founders, LLC holds <strong>50.1% of general voting power</strong>. Separately, the Long-Term Benefit Trust elects <strong>four of seven directors</strong>. Anthropic paid the Trust <strong>$8,425,213</strong> for operations and compensation in Jan–Sep 2026.</p>
+<p>Two New York pension officials wrote before the IPO asking for one vote per founder share or a seven-year sunset, plus Class A board seats. No shareholder vote followed.</p>
+<div class="caveat"><strong>UNVERIFIED:</strong> later trustee appointments, a signed restatement and individual conflict clearances. The oddity is structural, not a ruling of abuse.</div>
+<div class="evidence"><a href="https://github.com/0xSero/Anthropic-watch/blob/main/data/04-paid-people/README.md">Governance dossier</a><a href="https://github.com/0xSero/Anthropic-watch/blob/main/data/11-controversies/human-rights-shareholder.md">Pension letters</a></div>
+</div></div></div>
+</article>
+
+<article class="card" data-t="money strange">
+<div class="card-top"><div class="num">02</div><div class="card-main">
+<div class="badges"><span class="b money">Money</span><span class="b strange">Circular scale</span></div>
+<h2>$900.9 billion of commitments against $33.2 billion of nine-month revenue — owed largely to its own investors.</h2>
+<div class="card-body">
+<p><strong>VERIFIED:</strong> Anthropic disclosed <strong>$313.819B</strong> of purchases committed at Sep 30, rising to about <strong>$900.9B</strong> when leases and later arrangements are included. Google and Amazon are both major investors <em>and</em> infrastructure suppliers under minimum commitments of about <strong>$121.3B</strong> and <strong>$110B</strong> respectively.</p>
+<p>Some financing ties the compute Anthropic funds to preferential or exclusive chip sourcing. FTC staff flagged switching costs across cloud partnerships.</p>
+<div class="caveat"><strong>UNVERIFIED:</strong> overlap between figures, investor-specific credits and current observer rights. No antitrust violation has been adjudicated.</div>
+<div class="evidence"><a href="https://github.com/0xSero/Anthropic-watch/blob/main/data/06-litigation/securities-litigation.md">Prospectus review</a><a href="https://github.com/0xSero/Anthropic-watch/blob/main/data/11-controversies/antitrust-scrutiny.md">Competition records</a></div>
+</div></div></div>
+</article>
+
+<article class="card" data-t="money power">
+<div class="card-top"><div class="num">03</div><div class="card-main">
+<div class="badges"><span class="b money">Political money</span><span class="b strange">Trace breaks</span></div>
+<h2>$40 million to Public First Action. $30.81 million out to seven recipients. Almost no public line between them.</h2>
+<div class="card-body">
+<p><strong>VERIFIED:</strong> Anthropic announced two <strong>$20M</strong> gifts to Public First Action in 2026. Seven recipients recorded <strong>$30,809,052.67</strong> from Action. Yet recipient filings do not show whether any of that came from Anthropic’s grants.</p>
+<p>The wider apparatus is extraordinary: <strong>$15,305,737</strong> in employee-linked federal receipts across 2,358 records; <strong>$1.027M</strong> to a Texas PAC from eight individuals listing Anthropic as employer, including two <strong>$500k</strong> donors; <strong>$219,200</strong> reported under Anthropic’s name in Washington; a verified <strong>$50,000</strong> Trump inauguration gift.</p>
+<div class="caveat"><strong>UNVERIFIED:</strong> grant conditions actually applied to ballot work, settlement date of second $20M gift, funding of state committees by Action.</div>
+<div class="evidence"><a href="https://github.com/0xSero/Anthropic-watch/blob/main/data/23-political-spending-networks/public-first-state-filings.md">State filings</a><a href="https://github.com/0xSero/Anthropic-watch/blob/main/data/23-political-spending-networks/inaugural-transition-donations.md">Inaugural gift</a><a href="https://github.com/0xSero/Anthropic-watch/blob/main/data/24-grants-fellowships-institutes/public-benefit-claims-audit.md">$40M checks</a></div>
+</div></div></div>
+</article>
+
+<article class="card" data-t="power money strange">
+<div class="card-top"><div class="num">04</div><div class="card-main">
+<div class="badges"><span class="b hot">Conflicts</span><span class="b court">Official records</span></div>
+<h2>The Pentagon official who held Anthropic stock while reportedly helping shape its designation.</h2>
+<div class="card-body">
+<p><strong>VERIFIED:</strong> Kirsten Davies — Pentagon CIO and nominee for National Cyber Director — disclosed an Anthropic holding of <strong>$1,001–$15,000</strong> and promised to divest within <strong>90 days after confirmation</strong>, with recusal conditions pending sale.</p>
+<p><strong>REPORTED:</strong> Davies helped recommend the Pentagon designation of Anthropic and issued implementation instructions in March. Her acquisition date is absent from the filing.</p>
+<p>Suspicious proximity elsewhere: eight of nine outside lobbying firms reported work for competing clients in the same quarter, with <strong>common lobbyist IDs in 85 of 96</strong> paired reports. EU records confirm <strong>23 Anthropic contacts across 18 dates</strong>, four with Commissioners present.</p>
+<div class="caveat"><strong>UNVERIFIED:</strong> whether Davies owned shares during the designation; whether any firm received conflicting instructions on one provision.</div>
+<div class="evidence"><a href="https://github.com/0xSero/Anthropic-watch/blob/main/data/05-media-government-networks/officials-financial-disclosures.md">OGE filing review</a><a href="https://github.com/0xSero/Anthropic-watch/blob/main/data/03-lobbying/firm-client-conflicts.md">Lobbying pairs</a><a href="https://github.com/0xSero/Anthropic-watch/blob/main/data/21-international-lobbying-transparency/france-eu-transparency.md">EU meetings</a></div>
+</div></div></div>
+</article>
+
+<article class="card" data-t="money court">
+<div class="card-top"><div class="num">05</div><div class="card-main">
+<div class="badges"><span class="b money">IPO</span><span class="b court">Wall Street overlap</span></div>
+<h2>The same banks got $550 million in fees, ran the credit line, held equity — and controlled when insiders could sell.</h2>
+<div class="card-body">
+<p><strong>VERIFIED:</strong> Goldman Sachs and Morgan Stanley together committed to <strong>41% of the base IPO</strong>. Syndicate discounts and commissions totaled <strong>$549,995,600</strong>. Bank affiliates also held equity, and the two banks arranged the revolver; Morgan Stanley held lead administrative roles.</p>
+<p><strong>$26B</strong> in Class N stock went to seven strategic investors including Google and NVIDIA outside the lock-up from day one. Banks could release locked shares, potentially triggering proportional releases elsewhere.</p>
+<div class="caveat"><strong>UNVERIFIED:</strong> individual bank-by-bank net receipts, discretionary waivers and final director allocations. Multiple roles are not proof of preferential treatment.</div>
+<div class="evidence"><a href="https://github.com/0xSero/Anthropic-watch/blob/main/data/01-funding/ipo-banks-financing.md">IPO banks dossier</a></div>
+</div></div></div>
+</article>
+
+<article class="card" data-t="court">
+<div class="card-top"><div class="num">06</div><div class="card-main">
+<div class="badges"><span class="b court">Courts</span><span class="b hot">Hallucinated citations</span></div>
+<h2>Claude invented cases in at least four courts — including inside Anthropic’s own litigation expert declaration.</h2>
+<div class="card-body">
+<p><strong>VERIFIED:</strong> Four decisions record lawyers acknowledging Claude use. Penalties included <strong>$2,000</strong> (Gauthier), <strong>A$8,371.30 + disciplinary referral</strong> (Australia JNE24), <strong>$3,000 Rule 11</strong> (LeDoux), and <strong>$10,000 + $36,511.35 fees/costs + grievance referral</strong> for 23 fictitious decisions (Kleyman Law Group).</p>
+<p>In <em>Concord I</em>, Anthropic’s own Latham &amp; Watkins counsel said she used Claude to format citations. The judge found Claude hallucinated citation details and <strong>struck paragraph 9</strong> of Anthropic’s expert declaration.</p>
+<div class="caveat"><strong>UNVERIFIED:</strong> final disciplinary outcomes for the Australian and New York referrals; whether mixed-tool errors came solely from Claude.</div>
+<div class="evidence"><a href="https://github.com/0xSero/Anthropic-watch/blob/main/data/07-complaints/court-sanctions-hallucinations.md">Sanctions tracker</a><a href="https://github.com/0xSero/Anthropic-watch/blob/main/data/06-litigation/sanctions-spoliation.md">Concord orders</a></div>
+</div></div></div>
+</article>
+
+<article class="card" data-t="court">
+<div class="card-top"><div class="num">07</div><div class="card-main">
+<div class="badges"><span class="b court">Discovery</span><span class="b strange">Mass retention</span></div>
+<h2>A judge ordered Anthropic to preserve 500 million random records plus every song, lyric, verse or chorus match.</h2>
+<div class="card-body">
+<p><strong>VERIFIED:</strong> In <em>Concord II</em>, Judge van Keulen rejected publishers’ spoliation argument but ordered preservation of <strong>500 million deduplicated random records</strong>, half before Jan 28 and half from Jan 28–Mar 24 2026, plus <strong>all records matching “song!”, “lyric!”, “verse!” or “chorus!”</strong>.</p>
+<p>Publishers had alleged Anthropic’s sampling plan could destroy <strong>99.9%</strong> of retained Claude records. In <em>Concord I</em>, the judge separately summoned both sides’ discovery counsel over inefficiency, then terminated the show-cause order after six of twelve disputes resolved.</p>
+<div class="caveat"><strong>UNVERIFIED:</strong> later production terms. No monetary sanctions were entered in the reviewed orders.</div>
+<div class="evidence"><a href="https://github.com/0xSero/Anthropic-watch/blob/main/data/06-litigation/sanctions-spoliation.md">Sanctions dossier</a></div>
+</div></div></div>
+</article>
+
+<article class="card" data-t="court strange">
+<div class="card-top"><div class="num">08</div><div class="card-main">
+<div class="badges"><span class="b court">Copyright</span><span class="b money">$1.5B</span></div>
+<h2>A $1.5 billion books settlement whose payments may accelerate because Anthropic’s IPO crossed a secret threshold.</h2>
+<div class="card-body">
+<p><strong>VERIFIED:</strong> The court approved <strong>$1.5B</strong> for qualifying LibGen/PiLiMi works after rejecting fair use for pirated library copies. Plaintiffs reported claims on <strong>440,490 of 482,460 listed works (91.3%)</strong>; 350 timely opt-outs covered 1,802 works.</p>
+<p>The settlement agreement sets a <strong>$10 billion gross IPO threshold</strong> to accelerate the last installment. Anthropic’s IPO alone raised about <strong>$91.6B</strong> gross — clearing the dollar trigger.</p>
+<div class="caveat"><strong>UNVERIFIED:</strong> whether accelerated payment occurred, distribution completion, file destruction, and two counsel-fee appeals.</div>
+<div class="evidence"><a href="https://github.com/0xSero/Anthropic-watch/blob/main/data/17-dmca-copyright-enforcement/bartz-settlement-status.md">Bartz implementation</a><a href="https://github.com/0xSero/Anthropic-watch/blob/main/data/01-funding/README.md">IPO proceeds</a></div>
+</div></div></div>
+</article>
+
+<article class="card" data-t="court power">
+<div class="card-top"><div class="num">09</div><div class="card-main">
+<div class="badges"><span class="b strange">Secrecy</span><span class="b court">Parliament</span></div>
+<h2>Anthropic refused to give UK Parliament its unredacted safety report even in confidence.</h2>
+<div class="card-body">
+<p><strong>VERIFIED:</strong> On Dec 11 Anthropic declined to share an unredacted report with UK Parliament even confidentially, citing safety and commercial concerns, offering a private briefing instead.</p>
+<p><strong>VERIFIED:</strong> For METR’s no-fee assessment, Anthropic supplied laptops/free tokens and <strong>withheld most of the evidence METR considered most informative</strong>, citing competitive sensitivity. METR warned readers had little ability to weigh alternative interpretations.</p>
+<div class="caveat"><strong>UNVERIFIED:</strong> what the redactions conceal. No record shows Anthropic paid for a favorable evaluation.</div>
+<div class="evidence"><a href="https://github.com/0xSero/Anthropic-watch/blob/main/data/14-claude-models/evaluation-funding-conflicts.md">METR terms</a><a href="https://github.com/0xSero/Anthropic-watch/blob/main/data/03-lobbying/policy-comments-amicus.md">UK reply</a></div>
+</div></div></div>
+</article>
+
+<article class="card" data-t="strange court">
+<div class="card-top"><div class="num">10</div><div class="card-main">
+<div class="badges"><span class="b strange">Frontier risk</span><span class="b hot">Threshold crossed</span></div>
+<h2>Internal Model 7 crossed Anthropic’s automated R&amp;D threshold — then the risk rating changed to “uncertain.”</h2>
+<div class="card-body">
+<p><strong>VERIFIED:</strong> In December Anthropic identified internal <strong>Model 7</strong> as the first individual model judged above its automated R&amp;D threshold. It raised catastrophic R&amp;D risk from <strong>low to uncertain</strong> and disclosed incomplete alignment monitoring.</p>
+<p>The RSP rules evolved in parallel: the general pause pledge was replaced with narrower delay conditions; review thresholds allow redactions; v2.2 excluded sophisticated/state-compromised insiders from ASL-3 security coverage.</p>
+<div class="caveat"><strong>UNVERIFIED:</strong> independent confirmation of Model 7’s capability contribution or effectiveness of later controls.</div>
+<div class="evidence"><a href="https://github.com/0xSero/Anthropic-watch/blob/main/data/14-claude-models/rsp-compliance.md">RSP compliance map</a><a href="https://github.com/0xSero/Anthropic-watch/blob/main/data/14-claude-models/evaluation-funding-conflicts.md">Redaction terms</a></div>
+</div></div></div>
+</article>
+
+<article class="card" data-t="state court">
+<div class="card-top"><div class="num">11</div><div class="card-main">
+<div class="badges"><span class="b state">Police</span><span class="b hot">Identifying data</span></div>
+<h2>Anthropic handed police identifying details in five threat cases — including cases where staff doubted the threat.</h2>
+<div class="card-body">
+<p><strong>REPORTED:</strong> The San Francisco Standard reviewed police reports covering at least nine reports of threats against Anthropic personnel in 2026. Five involved Claude or support conversations; Anthropic supplied identifying information in all five, including email and billing address in one.</p>
+<p>A law professor questioned whether disclosures in doubtful cases met Anthropic’s privacy standard; Anthropic defended them as routine employee protection.</p>
+<div class="caveat"><strong>DISPUTED:</strong> privacy-standard compliance. No unlawful disclosure finding exists. Anthropic’s transparency counts cannot reveal unsolicited police referrals.</div>
+<div class="evidence"><a href="https://sfstandard.com/2026/12/08/anthropic-claude-threats-police-records/">SF Standard</a><a href="https://github.com/0xSero/Anthropic-watch/blob/main/data/20-security-incidents-cves/government-intelligence-sharing.md">Referral dossier</a></div>
+</div></div></div>
+</article>
+
+<article class="card" data-t="state strange">
+<div class="card-top"><div class="num">12</div><div class="card-main">
+<div class="badges"><span class="b state">Immigration</span><span class="b strange">Contradiction</span></div>
+<h2>The CEO said “We don’t work with CBP.” CBP’s own inventory listed Anthropic.</h2>
+<div class="card-body">
+<p><strong>VERIFIED:</strong> DHS’s AI inventory listed Anthropic among models for deployed CBP administrative search and summarization (operational Mar 2025). Dario Amodei told Bloomberg Originals in June 2026 that Anthropic does not work with CBP and has no ICE contracts.</p>
+<p>Separately, USCIS documented <strong>Claude 3.7 Sonnet via Amazon Bedrock extracting fields from scanned immigration forms</strong>. Its listed vendors were Analytica and DV United.</p>
+<div class="caveat"><strong>DISPUTED:</strong> timing vs indirect access at CBP. <strong>UNVERIFIED:</strong> any ICE-specific Claude use or direct immigration-related purchase.</div>
+<div class="evidence"><a href="https://github.com/0xSero/Anthropic-watch/blob/main/data/12-government-involvements/immigration-enforcement.md">DHS inventory review</a></div>
+</div></div></div>
+</article>
+
+<article class="card" data-t="state money">
+<div class="card-top"><div class="num">13</div><div class="card-main">
+<div class="badges"><span class="b state">Federal buying</span><span class="b money">$9.13M direct</span></div>
+<h2>$9 million for one “enterprise-wide chat bridge,” split across three HHS awards signed the same day.</h2>
+<div class="card-body">
+<p><strong>VERIFIED:</strong> Five civilian contracts obligated <strong>$9,132,960 directly to Anthropic</strong>. HHS accounted for <strong>$9M in three separate awards</strong> signed Oct 27 for the same Anthropic SI enterprise-wide chat bridge.</p>
+<p>Another eleven reseller orders obligated <strong>$2,797,345.82</strong> — including <strong>$1M at OPM</strong> for an unspecified Anthropic product, and FCC orders at <strong>$1 each</strong>, one later canceled.</p>
+<div class="caveat"><strong>UNVERIFIED:</strong> reseller pass-through to Anthropic, how HHS split corresponds to actual use, defense subcontracts.</div>
+<div class="evidence"><a href="https://github.com/0xSero/Anthropic-watch/blob/main/data/12-government-involvements/federal-awards-obligations.md">Federal award ledger</a></div>
+</div></div></div>
+</article>
+
+<article class="card" data-t="state">
+<div class="card-top"><div class="num">14</div><div class="card-main">
+<div class="badges"><span class="b state">FedRAMP</span><span class="b strange">Authorization shadow</span></div>
+<h2>The government buys Claude through Palantir’s High authorization because Anthropic’s own listing is still “Not yet certified.”</h2>
+<div class="card-body">
+<p><strong>VERIFIED:</strong> Claude for Government operates inside Palantir Federal Cloud Service’s <strong>FedRAMP High</strong> boundary. Anthropic’s direct Claude listing <strong>FR2633053633</strong> says <strong>“Not yet certified”</strong>: zero ATO letters, no class, no partner agency.</p>
+<p>After Feb 27 Pentagon directive, court records show State, HHS, VA, NNSA, OPM, NASA, Treasury, Commerce and NRC blocked or suspended Anthropic tools. An April 2026 court order records departmental cancellations; Anthropic later won a separate challenge on some directives.</p>
+<div class="caveat"><strong>UNVERIFIED:</strong> final procurement losses and DoD model-specific IL4/IL5 coverage is contested between Anthropic and AWS records.</div>
+<div class="evidence"><a href="https://github.com/0xSero/Anthropic-watch/blob/main/data/12-government-involvements/fedramp-cloud-authorizations.md">FedRAMP dossier</a><a href="https://github.com/0xSero/Anthropic-watch/blob/main/data/16-enterprise-contracts-clients/customer-churn-disputes.md">Federal cancellations</a></div>
+</div></div></div>
+</article>
+
+<article class="card" data-t="state court">
+<div class="card-top"><div class="num">15</div><div class="card-main">
+<div class="badges"><span class="b state">Child privacy</span><span class="b court">Four states</span></div>
+<h2>Four state AGs allege Anthropic collected under-13 data — while expressly asking for no money.</h2>
+<div class="card-body">
+<p><strong>VERIFIED:</strong> Rhode Island, Kentucky, New Mexico and New Hampshire sued Dec 16 in D.R.I., naming Anthropic among defendants. Count One invokes state authority under federal COPPA to enforce security of under-13 data. Counts Two–Four plead public nuisance, negligence and abnormally dangerous activity.</p>
+<p><strong>ALLEGED:</strong> defendants knowingly collected under-13 personal information despite bypassable age declarations. The complaint cites evidence of teenagers using Claude, which does not alone prove knowledge of under-13 users.</p>
+<div class="caveat"><strong>DISPUTED:</strong> Anthropic rejected claims generally. <strong>UNVERIFIED:</strong> no merits ruling. Complaint expressly disclaims financial penalties.</div>
+<div class="evidence"><a href="https://github.com/0xSero/Anthropic-watch/blob/main/data/11-controversies/state-ag-actions.md">State AG dossier</a><a href="https://github.com/0xSero/Anthropic-watch/blob/main/data/18-gdpr-data-protection/us-state-privacy-enforcement.md">COPPA count analysis</a></div>
+</div></div></div>
+</article>
+
+<article class="card" data-t="strange state">
+<div class="card-top"><div class="num">16</div><div class="card-main">
+<div class="badges"><span class="b strange">Breach</span><span class="b state">Notification gap</span></div>
+<h2>Eight days to detect, weeks to notify: the Cathedral intrusion and its unanswered questions.</h2>
+<div class="card-body">
+<p><strong>REPORTED:</strong> Cathedral accessed business systems Oct 8; detection/cutoff Oct 10; Korean regulator filing Oct 31; customer notice Nov 7. Reporting describes about <strong>100 Korean business accounts</strong>, a formal Korean investigation opened Nov 10, and a notice reproduced without chat content.</p>
+<p>Anthropic warned insurers might decline cyber coverage. No US consumer breach suit has been filed; Hall Attorneys only invited potential claimants.</p>
+<div class="caveat"><strong>ALLEGED:</strong> late notification. <strong>UNVERIFIED:</strong> worldwide impact, deletion confirmation, final Korean outcome.</div>
+<div class="evidence"><a href="https://github.com/0xSero/Anthropic-watch/blob/main/data/06-litigation/data-breach-litigation.md">Breach litigation review</a><a href="https://github.com/0xSero/Anthropic-watch/blob/main/data/20-security-incidents-cves/government-intelligence-sharing.md">Notification policy</a></div>
+</div></div></div>
+</article>
+
+<article class="card" data-t="money strange">
+<div class="card-top"><div class="num">17</div><div class="card-main">
+<div class="badges"><span class="b money">Tax</span><span class="b strange">Negative rate</span></div>
+<h2>$417 million tax expense on a $103.6 billion pre-tax loss — a negative effective rate of 0.4%.</h2>
+<div class="card-body">
+<p><strong>VERIFIED:</strong> For nine months to Sep 30 2026 Anthropic recorded <strong>$417M income tax expense</strong>, effective rate <strong>(0.4)%</strong>, and paid <strong>$46M net cash taxes</strong>. FY2025 federal loss carryforwards totaled <strong>$8.2B</strong>.</p>
+<p>The company attributed expense to state taxes/taxable foreign income; nondeductible fair-value derivative swings moved the rate by double-digit percentage points. A valuation allowance covered all net deferred tax assets at YE2025.</p>
+<div class="caveat"><strong>UNVERIFIED:</strong> future use of loss carryforwards after ownership changes. <strong>$94.3B</strong> fair-value losses dominate the headline net loss but are not automatically deductible.</div>
+<div class="evidence"><a href="https://github.com/0xSero/Anthropic-watch/blob/main/data/01-funding/tax-structure.md">Tax dossier</a></div>
+</div></div></div>
+</article>
+
+<article class="card" data-t="strange court">
+<div class="card-top"><div class="num">18</div><div class="card-main">
+<div class="badges"><span class="b strange">Copyright dragnet</span><span class="b court">8,100 repos</span></div>
+<h2>A single notice wiped roughly 8,100 GitHub repositories. Two days later Anthropic restored most.</h2>
+<div class="card-body">
+<p><strong>VERIFIED:</strong> GitHub processed about <strong>8,100 repositories</strong> after Anthropic’s Mar 31 Claude Code notice. On Apr 1 Anthropic retained <strong>97 targets</strong> and requested restoration of the rest.</p>
+<p>Developers complained about collateral removals. Separately five WIPO decisions ordered six domain transfers; Google took no action on a copyright request filed under Anthropic’s name.</p>
+<div class="caveat"><strong>UNVERIFIED:</strong> exact restoration count, Google sender authority, separate Abnormal dispute.</div>
+<div class="evidence"><a href="https://github.com/0xSero/Anthropic-watch/blob/main/data/17-dmca-copyright-enforcement/README.md">DMCA dossier</a><a href="https://github.com/0xSero/Anthropic-watch/blob/main/data/17-dmca-copyright-enforcement/platform-takedowns.md">Platform enforcement</a></div>
+</div></div></div>
+</article>
+
+<article class="card" data-t="strange">
+<div class="card-top"><div class="num">19</div><div class="card-main">
+<div class="badges"><span class="b strange">Publishers</span><span class="b hot">33 of 42</span></div>
+<h2>33 of 42 major US news sites now block ClaudeBot. Two years earlier it was one.</h2>
+<div class="card-body">
+<p><strong>REPORTED:</strong> Fractl counted ClaudeBot restrictions at <strong>1 of 42</strong> US news sites in Dec 2023 and <strong>33 of the same 42</strong> in Dec 2026. All seven sampled major publishers restrict ClaudeBot; only Verge and Washington Post list exceptions.</p>
+<p>Publisher disputes include iFixit (>1M requests claimed in &lt;24h), Reddit (>100k accesses or attempts alleged after cutoff), and a French book-publishers group reporting formal demands in Dec 2026.</p>
+<div class="caveat"><strong>DISPUTED:</strong> Reddit access claims and robots behavior. <strong>UNVERIFIED:</strong> no verified crawler-proxy evasion or French court filing.</div>
+<div class="evidence"><a href="https://github.com/0xSero/Anthropic-watch/blob/main/data/02-history/crawling-publisher-blocks.md">Crawler dossier</a><a href="https://github.com/0xSero/Anthropic-watch/blob/main/data/17-dmca-copyright-enforcement/international-copyright-suits.md">French demands</a></div>
+</div></div></div>
+</article>
+
+<article class="card" data-t="state strange">
+<div class="card-top"><div class="num">20</div><div class="card-main">
+<div class="badges"><span class="b state">Students</span><span class="b strange">Exposed records</span></div>
+<h2>Eleven students’ names and late assignments were visible to an entire Dartmouth Claude organization.</h2>
+<div class="card-body">
+<p><strong>REPORTED:</strong> Reporters found a chemistry project exposing <strong>11 students’ names and assignments, some marked late</strong>, to members of Dartmouth’s Claude organization. The professor removed it May 2 after inquiry and said he believed it was private.</p>
+<p>The same campus faced faculty objections to the Anthropic/AWS partnership, including copyright claimants. Claude for Teachers carries no student accounts.</p>
+<div class="caveat"><strong>DISPUTED:</strong> professor acknowledged testing annotations but denied grades were affected. <strong>UNVERIFIED:</strong> external publication, training on the data, FERPA ruling.</div>
+<div class="evidence"><a href="https://github.com/0xSero/Anthropic-watch/blob/main/data/16-enterprise-contracts-clients/university-agreements.md">University agreements</a><a href="https://github.com/0xSero/Anthropic-watch/blob/main/data/16-enterprise-contracts-clients/k12-schools.md">K–12 dossier</a></div>
+</div></div></div>
+</article>
+
+<article class="card" data-t="strange">
+<div class="card-top"><div class="num">21</div><div class="card-main">
+<div class="badges"><span class="b strange">Abuse at scale</span><span class="b hot">State actors</span></div>
+<h2>A suspected cyber-police unit allegedly used Claude Code to query a surveillance database and draft daily sentiment reports.</h2>
+<div class="card-body">
+<p><strong>ALLEGED:</strong> Anthropic attributed accounts to Chinese municipal security actors, including a suspected cyber-police unit using Claude Code to query surveillance databases, monitor political sentiment and prepare daily reports. Anthropic says it banned them.</p>
+<p>Threat reports describe a commercial influence operator coordinating <strong>100+ fake Facebook/X accounts</strong>, ransomware/extortion targeting at least 17 organizations, and espionage targeting roughly 30. Researchers disputed Anthropic’s estimate that AI did <strong>80–90%</strong> of the work in one campaign.</p>
+<div class="caveat"><strong>UNVERIFIED:</strong> unit identity/procurement route; independent confirmation of account counts; whether AI or humans did most work.</div>
+<div class="evidence"><a href="https://github.com/0xSero/Anthropic-watch/blob/main/data/07-complaints/adversary-misuse.md">Adversary misuse ledger</a><a href="https://github.com/0xSero/Anthropic-watch/blob/main/data/12-government-involvements/law-enforcement.md">Police use dossier</a></div>
+</div></div></div>
+</article>
+
+<article class="card" data-t="strange court">
+<div class="card-top"><div class="num">22</div><div class="card-main">
+<div class="badges"><span class="b strange">Patent war</span><span class="b court">Three suits</span></div>
+<h2>Two patent holders now claim Claude Code and Claude models infringe seven patents.</h2>
+<div class="card-body">
+<p><strong>ALLEGED:</strong> University of Tennessee Research Foundation alleges direct infringement and inducement over neuromorphic networks, citing Claude Code behavior and two patents. Flinn AI Technologies alleges five patents covering attention-based neural-network techniques across Claude models.</p>
+<p>A third case, <em>Yonce</em>, was dismissed without prejudice for failure to serve; the appeal died for lack of jurisdiction.</p>
+<div class="caveat"><strong>DISPUTED:</strong> Anthropic moved to dismiss Tennessee complaint; ruling unresolved. No infringement finding.</div>
+<div class="evidence"><a href="https://github.com/0xSero/Anthropic-watch/blob/main/data/06-litigation/patent-cases.md">Patent docket review</a></div>
+</div></div></div>
+</article>
+
+<article class="card" data-t="strange state">
+<div class="card-top"><div class="num">23</div><div class="card-main">
+<div class="badges"><span class="b strange">Data centers</span><span class="b money">Tax breaks</span></div>
+<h2>A 20-year Texas tax exemption for Anthropic as a qualifying occupant — with almost no public water or savings figures.</h2>
+<div class="card-body">
+<p><strong>VERIFIED:</strong> Texas lists Anthropic as a qualifying occupant at three data center projects eligible for a <strong>20-year exemption on qualifying purchases</strong>. Mitchell County approved a separate abatement for developer Cipher Barber Lake.</p>
+<p>In New York, TeraWulf delivered <strong>210 MW of contracted capacity through Fluidstack</strong>. Firefighters reported three unusable hydrants during a June fire. Anthropic separately pledged to cover consumer electricity price increases attributable to its US data centers.</p>
+<div class="caveat"><strong>UNVERIFIED:</strong> Anthropic’s realized tax savings, county relief pass-through, company-wide electricity/water/emissions totals.</div>
+<div class="evidence"><a href="https://github.com/0xSero/Anthropic-watch/blob/main/data/07-complaints/data-centers-environment.md">Data-center dossier</a><a href="https://github.com/0xSero/Anthropic-watch/blob/main/data/12-government-involvements/incentives-real-estate.md">Incentives dossier</a></div>
+</div></div></div>
+</article>
+
+<article class="card" data-t="strange">
+<div class="card-top"><div class="num">24</div><div class="card-main">
+<div class="badges"><span class="b strange">Deletion audit</span><span class="b hot">Lowest rate</span></div>
+<h2>After clearing chats and memory, Claude leaked synthetic personal facts in only 2.1% of probes — better than rivals, but not zero.</h2>
+<div class="card-body">
+<p><strong>REPORTED:</strong> The FORGETMENOT study cleared histories/managed memories, waited 48 hours and queried assistants with synthetic personal facts. Claude had the <strong>lowest mean disclosure rate at 2.1%</strong> vs Gemini 3.7%, Copilot 10.4%, Replika 15.4%, ChatGPT 17.8%.</p>
+<p>Claude rates were 0.6%/0.3% for ordinary facts and <strong>5.0%/2.5%</strong> under deliberate memory injection targeted/adversarial prompts.</p>
+<div class="caveat"><strong>UNVERIFIED:</strong> what this says about actual backend erasure or 30-day retention; four individual deletion complaints remain anecdotal.</div>
+<div class="evidence"><a href="https://github.com/0xSero/Anthropic-watch/blob/main/data/18-gdpr-data-protection/deletion-consumer-testing.md">Deletion testing dossier</a></div>
+</div></div></div>
+</article>
+
+</div>
+
+<section class="section nots" id="notestablished">
+<h3>The discipline</h3>
+<h2 style="margin-top:8px">What these records do <em>not</em> establish.</h2>
+<ul>
+<li>No adjudication of child-data security violations, unlawful privacy disclosure, deliberate service degradation, covert endorsement, diverted restricted grants, IPO securities wrongdoing, whistleblower retaliation, crawler evasion or bounty underpayment.</li>
+<li>No finding of unlawful cross-border transfers, discriminatory model outputs, unequal pay, procurement misconduct or antitrust violation in these records.</li>
+<li>No inspector-general or external audit attributing a public-agency control failure to Claude was verified.</li>
+<li>A filing proves what was filed. A lobbyist meeting proves access, not influence. A security advisory proves a bad artifact, not how many installed it.</li>
+<li>Searches cannot exclude confidential matters, unindexed filings or private contracts.</li>
+</ul>
+<p style="color:var(--muted);font-size:13px">Full evidence ledger: <strong>2,894 rows</strong> across <strong>127 files</strong> in repository. Latest synthesis refreshed through wave21; wave22 evidence included in this page where marked.</p>
+</section>
+
+<footer class="foot">
+ANTHROPIC-WATCH · PUBLIC-SOURCE EVIDENCE LEDGER · PRIVATE REPO UNTIL OWNER PUBLISHES<br>
+Built from primary filings, court orders, procurement databases, official registers and attributed reporting through 20 December 2026 UTC.<br>
+No fabricated claims. No independent finding of wrongdoing.
+</footer>
+</main>
+
+<script>
+const cards=[...document.querySelectorAll('.card')];
+const search=document.getElementById('search');
+const buttons=[...document.querySelectorAll('.btn')];
+let active='all';
+function apply(){
+ const q=search.value.trim().toLowerCase();
+ let shown=0;
+ cards.forEach(c=>{
+  const okF=active==='all'||c.dataset.t.includes(active);
+  const okQ=!q||c.textContent.toLowerCase().includes(q);
+  const ok=okF&&okQ; c.classList.toggle('hide',!ok); if(ok)shown++;
+ });
+}
+buttons.forEach(b=>b.addEventListener('click',()=>{buttons.forEach(x=>x.classList.remove('on'));b.classList.add('on');active=b.dataset.f;apply();}));
+search.addEventListener('input',apply);
+</script>
+</body>
+</html>
